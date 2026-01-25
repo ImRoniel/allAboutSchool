@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+  </head>
+  <body>
+
+    <h2>Session Login Demo</h2>
+
+    <form id="loginForm">
+      <label>Username:</label>
+      <input type="text" id="Username"><br><br>
+
+      <label>Password:</label>
+      <input type="password" id="Password"><br><br>
+
+      <input type="submit" value="Login">
+    </form>
+
+    <p id="Status"></p>
+
+    <script>
+      const validUser = "admin";
+      const validPass = "1234";
+
+      document.getElementById("loginForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("Username").value;
+        const password = document.getElementById("Password").value;
+
+        if (username === validUser && password === validPass) {
+          localStorage.setItem("session", username);
+          document.getElementById("Status").textContent =
+            "Login Successful. Welcome, " + username + "!";
+        } else {
+          document.getElementById("Status").textContent =
+            "Invalid Login. Please try again.";
+        }
+      });
+    </script>
+
+  </body>
+</html>

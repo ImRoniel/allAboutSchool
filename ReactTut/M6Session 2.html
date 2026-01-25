@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Secure Signup Demo</title>
+</head>
+<body>
+   <script>
+    function gnomeSort(arr){
+        let pos = 0;
+        const n = arr.length;   
+          while(pos < n){
+            if(pos === 0 || arr[pos] >= arr[pos-1]){
+                pos++;
+            }else{
+                [arr[pos], arr[pos-1]] = [arr[pos-1], arr[pos]];
+                pos--;
+            }
+        }
+    }
+    let array = [34, 2, 10, -9];
+    gnomeSort(array);
+    console.log(array).style.color = "black";
+   </script>
+</body>
+</html>

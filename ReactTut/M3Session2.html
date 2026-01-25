@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Token Login Demo</title>
+</head>
+<body>
+
+<h2>Token Login Demo</h2>
+
+<form id="loginForm">
+  <label>Username:</label>
+  <input type="text" id="user"><br><br>
+
+  <label>Password:</label>
+  <input type="password" id="pass"><br><br>
+
+  <button type="submit">Login</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("user").value.trim();
+    const password = document.getElementById("pass").value.trim();
+
+    if(username === "student" && password === "1234"){
+        const token = btoa(JSON.stringify({ user: username, role: "user" }));
+        localStorage.setItem("authToken", token);
+        
+    } else {
+        document.getElementById("result").innerHTML = "❌ Login failed. Try again.";
+    }
+});
+</script>
+
+</body>
+</html>

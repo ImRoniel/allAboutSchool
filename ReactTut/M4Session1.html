@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Scoreboard</title>
+</head>
+<body>
+
+<h2>Basketball Live Scoreboard</h2>
+
+<p id="score">Score: 0</p>
+<button id="increase">Add Point</button>
+
+<script>
+    // NOTE: echo.websocket.org is discontinued.
+    // This is a demo echo WebSocket alternative:
+    const socket = new WebSocket("wss://ws.ifelse.io");
+
+    const scoreDisplay = document.getElementById("score");
+    const increaseBtn = document.getElementById("increase");
+
+    let score = 0;
+
+    socket.onopen = () => {
+        console.log("Connected to WebSocket server");
+    };
+
+    increaseBtn.addEventListener("click", () => {
+        score++;
+        socket.send("Score: " + score);
+    });
+
+    socket.onmessage = (event) => {
+        scoreDisplay.innerHTML = event.data;
+    };
+</script>
+
+</body>
+</html>
